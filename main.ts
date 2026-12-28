@@ -1,16 +1,19 @@
 import { chmodSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const name = readdirSync(inputDir).find((file) => file.endsWith(".in"));
-const text = readFileSync(inputDir + "/" + name, "utf8");
+const inputDirectory = process.env.MAKEFUN_INPUT_DIR || "/input";
+const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const inputName = readdirSync(inputDirectory).find((file) => file.endsWith(".in"));
+const inputText = readFileSync(inputDirectory + "/" + inputName, "utf8");
 
-const lines = text.split("\n");
-if (text === "" || text.endsWith("\n")) {
-  lines.pop();
+const inputLines = inputText.split("\n");
+if (inputText === "" || inputText.endsWith("\n")) {
+  inputLines.pop();
 }
-const answer = lines.map((line) => [...line].reverse().join("") + "\n").join("");
+const reversedLines = inputLines.map((line) => [...line].reverse().join(""));
+const answerText =
+  reversedLines.length === 0 ? "" : reversedLines.join("\n") + "\n";
 
-const outputPath = outputDir + "/" + name.slice(0, -3) + ".out";
-writeFileSync(outputPath, answer, { mode: 0o644 });
+const outputName = inputName.slice(0, -3) + ".out";
+const outputPath = outputDirectory + "/" + outputName;
+writeFileSync(outputPath, answerText, { mode: 0o644 });
 chmodSync(outputPath, 0o644);
